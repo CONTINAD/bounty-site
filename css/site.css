@@ -476,7 +476,8 @@ textarea.inp { height: auto; min-height: 120px; padding: 12px 14px; line-height:
   .poster.feature .pot .amt { font-size: 72px; }
   .poster.feature .pot .unit { font-size: 26px; }
   .poster.feature .front .task { font-size: 26px; line-height: 1.15; max-width: 22ch; }
-  .poster.feature .stamp { font-size: 64px; }
+  .poster.feature .stamp { font-size: 60px; position: absolute; right: 36px; top: 150px; margin: 0; }
+  .poster.feature .back .task { font-size: 17px; max-width: 30ch; }
   .poster.feature .paid-amt { font-size: 52px; }
   .poster.feature .repo { font-size: 14px; }
   .poster.feature .face { rotate: -.3deg; }
