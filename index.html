@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounty · Pump the task. Whoever ships it gets the pot.</title>
+<meta name="description" content="Launch a pump.fun coin with a GitHub task in it. Trading fees fill the pot. Whoever’s pull request gets merged takes it.">
+<meta name="theme-color" content="#22272e">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Ultra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Bounty home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="14"/><circle cx="11" cy="9.5" r="2.6"/><circle cx="11" cy="22.5" r="2.6"/><circle cx="21.5" cy="15" r="2.6"/><path d="M11 12.1v7.8M11 12.4c0 4 5 2.6 8 2.6"/></svg>
+      Bounty
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Board</a>
+      <a href="launch.html">Launch</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-end">
+      <a class="preview" href="#faq" title="Pots, hunters, PRs and payouts on this page are simulated. Nothing here moves money yet." data-ic="info">Preview<span class="sr">: Pots, hunters, PRs and payouts on this page are simulated. Nothing here moves money yet.</span></a>
+      <a class="btn btn-paper btn-sm" href="launch.html" data-ic="plus">Launch a bounty</a>
+    </div>
+  </div>
+</header>
+
+<div class="tape" aria-label="Live activity (simulated)">
+  <div class="tape-track" id="tape"></div>
+</div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 class="h1" id="h1"><span class="ln">Pump the task.</span></h1>
+        <p class="h1-sub">Whoever ships it gets the pot.</p>
+        <p class="hero-line">Launch a pump.fun coin with a GitHub task in it. Trading fees fill the pot until a pull request is merged.</p>
+        <div class="hero-cta">
+          <a class="btn btn-paper" href="launch.html" data-ic="rocket">Launch a bounty</a>
+          <a class="btn btn-ghost" href="#board" data-ic="search">Find a bounty to ship</a>
+        </div>
+      </div>
+      <aside class="ledger" aria-labelledby="ledger-h">
+        <div class="ledger-head">
+          <h2 id="ledger-h">Paid to builders</h2>
+          <span><span class="ledger-total" id="ledger-total">0</span> SOL this week</span>
+        </div>
+        <ol id="ledger" aria-live="polite"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-h">
+    <div class="wrap">
+      <h2 class="sr" id="board-h">Bounty board</h2>
+      <div class="board-bar">
+        <div class="tabs" role="group" aria-label="Filter bounties">
+          <button class="tab" type="button" aria-pressed="true" data-f="all">All <span class="n" data-n="all"></span></button>
+          <button class="tab" type="button" aria-pressed="false" data-f="open">Open <span class="n" data-n="open"></span></button>
+          <button class="tab" type="button" aria-pressed="false" data-f="review">In review <span class="n" data-n="review"></span></button>
+          <button class="tab" type="button" aria-pressed="false" data-f="paid">Paid <span class="n" data-n="paid"></span></button>
+        </div>
+        <label>Sort by
+          <select class="sel" id="sort">
+            <option value="pot">Biggest pot</option>
+            <option value="new">Newest</option>
+            <option value="hunters">Most hunters</option>
+            <option value="left">Ending soon</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid">
+        <noscript><p>The live board needs JavaScript. <a href="launch.html">Launch a bounty</a> works without it.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 class="h2" id="how-h">How a bounty pays out</h2>
+      <p class="lede">One coin, one task, one repo. The pot only opens for the person whose pull request gets merged.</p>
+      <ol class="flow" role="list">
+        <li class="step">
+          <div class="step-node"><span class="step-ic" data-ic="rocket"></span><span class="step-line"></span></div>
+          <h3>Launch the coin</h3>
+          <p>Paste a repo and write the task. It goes into the coin’s description on pump.fun.</p>
+          <span class="proof" data-ic="github"><b>Dark mode</b>&nbsp;on kelpwork/kelp-dash</span>
+        </li>
+        <li class="step">
+          <div class="step-node"><span class="step-ic" data-ic="coins"></span><span class="step-line"></span></div>
+          <h3>Trades fill the pot</h3>
+          <p>Creator fees from every buy and sell go to the pot, not to whoever launched it.</p>
+          <span class="proof" data-ic="flame"><b>+0.42 SOL</b>&nbsp;in the last hour</span>
+        </li>
+        <li class="step">
+          <div class="step-node"><span class="step-ic open" data-ic="git-pull-request"></span><span class="step-line"></span></div>
+          <h3>Someone ships it</h3>
+          <p>Hunters open pull requests on the repo. The maintainers decide what gets merged.</p>
+          <span class="proof" data-ic="git-pull-request"><b>PR #418</b>&nbsp;14/14 checks passing</span>
+        </li>
+        <li class="step">
+          <div class="step-node"><span class="step-ic merged" data-ic="git-merge"></span><span class="step-line"></span></div>
+          <h3>The merge takes the pot</h3>
+          <p>The PR’s author signs in with GitHub. If it’s theirs and it’s merged, the pot is theirs.</p>
+          <span class="proof" data-ic="hand-coins"><b>128.4 SOL</b>&nbsp;to @mira-dev</span>
+        </li>
+      </ol>
+      <div class="split" role="img" aria-label="90% of fees go to the pot, 10% buys back BOUNTY">
+        <div class="to-pot">90% to the pot<span class="long">&nbsp;until the merge</span></div>
+        <div class="to-bb">10%</div>
+      </div>
+      <div class="split-cap"><span>Creator fees from every trade on the bounty’s coin</span><span>10% buys back $BOUNTY</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div>
+        <h2 class="h2" id="faq-h">Questions</h2>
+        <div class="honest" data-ic="triangle-alert"><span>Payouts aren’t live yet. This is a preview: the board, pots and payouts are simulated, and GitHub sign-in isn’t connected.</span></div>
+      </div>
+      <div class="faq-list">
+        <details><summary>Who can claim a pot?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <p>Only the GitHub account that authored the merged pull request. You sign in with GitHub, we check the PR was merged into the named repo and that you wrote it, then the pot goes to the Solana wallet you choose.</p></details>
+        <details><summary>What if several PRs are merged?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <p>The first merged PR that the maintainers mark as closing the bounty takes it. If they mark more than one, the pot splits evenly. Disputes get a 72-hour window before anything is sent.</p></details>
+        <details><summary>Do the repo’s maintainers have to agree?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <p>Nobody can stop you launching a coin that names a public repo, but only maintainers can merge. A bounty on a repo whose maintainers opt in shows a verified mark, and they can close a bounty they don’t want.</p></details>
+        <details><summary>What if nobody ships it?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <p>Each bounty has a deadline, 30 days by default. If nothing is merged by then, the pot goes to the repo’s maintainers, or stays open longer if they extend it.</p></details>
+        <details><summary>Who launched the coin, and do they get paid?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <p>Anyone can launch one. The launcher gets no cut of the fees; they can buy the coin like anyone else. That’s the point: the money is for the work.</p></details>
+        <details><summary>What does $BOUNTY do?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+          <p>10% of creator fees across every bounty buy back $BOUNTY. It isn’t out yet, and there is no contract address. Anyone posting one now is not us.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="index.html">Bounty</a>
+    <span class="ca">$BOUNTY contract: <b>not out yet</b></span>
+    <nav aria-label="Footer"><a href="launch.html">Launch</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+  </div>
+</footer>
+
+<script src="vendor/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

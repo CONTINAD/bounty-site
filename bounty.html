@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounty · task</title>
+<meta name="description" content="A Bounty: one GitHub task, one coin, one pot for whoever’s PR gets merged.">
+<meta name="theme-color" content="#22272e">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Ultra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Bounty home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="14"/><circle cx="11" cy="9.5" r="2.6"/><circle cx="11" cy="22.5" r="2.6"/><circle cx="21.5" cy="15" r="2.6"/><path d="M11 12.1v7.8M11 12.4c0 4 5 2.6 8 2.6"/></svg>
+      Bounty
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#board">Board</a>
+      <a href="launch.html">Launch</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="top-end">
+      <a class="preview" href="index.html#faq" title="This bounty, its pot, PRs and hunters are simulated. GitHub sign-in isn’t connected yet." data-ic="info">Preview<span class="sr">: This bounty, its pot, PRs and hunters are simulated. GitHub sign-in isn’t connected yet.</span></a>
+      <a class="btn btn-paper btn-sm" href="launch.html" data-ic="plus">Launch a bounty</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#board">Board</a><span aria-hidden="true">/</span><span id="crumb-tk">Bounty</span></nav>
+
+  <div class="b-top">
+    <article class="b-poster" id="poster" aria-label="Bounty poster"></article>
+    <aside>
+      <section class="panel" aria-labelledby="claim-h">
+        <h2 id="claim-h">Claim the pot</h2>
+        <p class="claim-note" id="claim-note"></p>
+        <div style="margin-top:16px"><button class="btn btn-gh" id="claim" type="button" data-ic="github">Claim with GitHub</button></div>
+        <dl class="kv" id="kv"></dl>
+      </section>
+      <section class="panel" aria-labelledby="split-h">
+        <h2 id="split-h">Where the fees go</h2>
+        <div class="split" style="margin-top:14px" role="img" aria-label="90% of fees go to the pot, 10% buys back BOUNTY">
+          <div class="to-pot">90% to this pot</div>
+          <div class="to-bb">10%</div>
+        </div>
+        <div class="split-cap"><span>Creator fees on <b id="split-tk"></b></span><span>buys back $BOUNTY</span></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="b-sec" aria-labelledby="chart-h">
+    <h2 id="chart-h">The pot over time</h2>
+    <p class="sub">Every buy and sell on the coin adds creator fees. Spikes are big trades.</p>
+    <div class="chart-box" id="chart" role="img" aria-label="Pot size over time"></div>
+    <p class="attr">Chart by <a href="https://www.tradingview.com/" rel="noopener" target="_blank">TradingView</a> Lightweight Charts.</p>
+  </section>
+
+  <div class="b-cols b-sec">
+    <section aria-labelledby="prs-h">
+      <h2 id="prs-h">Linked pull requests</h2>
+      <p class="sub" id="prs-sub"></p>
+      <div class="prs" id="prs"></div>
+    </section>
+    <section aria-labelledby="hunters-h">
+      <h2 id="hunters-h">Hunters</h2>
+      <p class="sub">GitHub accounts that said they’re working on it.</p>
+      <div class="hunters" id="hunters"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="index.html">Bounty</a>
+    <span class="ca">$BOUNTY contract: <b>not out yet</b></span>
+    <nav aria-label="Footer"><a href="launch.html">Launch</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a></nav>
+  </div>
+</footer>
+
+<dialog class="note" id="claim-dialog" aria-labelledby="cd-h">
+  <div class="note-in">
+    <h2 id="cd-h"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>GitHub sign-in isn’t connected yet</h2>
+    <p>This is a preview, so nothing happens when you claim. When it’s live, claiming works like this:</p>
+    <ol id="cd-steps"></ol>
+    <div class="row"><button class="btn btn-paper btn-sm" type="button" data-close>Got it</button></div>
+  </div>
+</dialog>
+
+<script src="vendor/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="js/bounty.js"></script>
+</body>
+</html>
